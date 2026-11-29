@@ -30,7 +30,7 @@ wrangler pages deploy dist --project-name pop-letter-app --branch feat/cloudflar
 
 Wrangler must already be available locally; do not install it globally. Supply Cloudflare credentials only through the secure environment (for example, `CLOUDFLARE_API_TOKEN`), never as command-line arguments, in this repository, or in the public site. The staging allowlist excludes scripts, credentials, ignored files and other repository content. Do not publish the repository root.
 
-Existing native app builds still link to the original support site, which remains available for those builds. The Apple listing URL update is pending; the superseded GitHub Pages hosting is being retired, not the source repository.
+Existing native app builds still link to the original support site, which remains available for those builds. The App Store support, marketing and privacy URLs now use the custom domain. Superseded GitHub Pages hosting is disabled; this repository remains the source.
 
 ## Content upkeep
 

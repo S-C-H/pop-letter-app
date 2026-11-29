@@ -14,19 +14,23 @@ Then open <http://localhost:8000/>. Stop the server with Ctrl+C.
 
 ## Cloudflare Pages hosting
 
-The intended host is Cloudflare Pages Free for the public repository [`S-C-H/pop-letter-app`](https://github.com/S-C-H/pop-letter-app), using the `feat/cloudflare-pages` branch. The custom domain is `pop-letter-app.squared.nz`. Hosting activation is pending the repository owner completing Cloudflare project and DNS setup; this repository does not establish a live deployment or automatic deployments.
+The live site is hosted on Cloudflare Pages at <https://pop-letter-app.squared.nz> and <https://pop-letter-app.pages.dev>. The production branch is `feat/cloudflare-pages`; releases are uploaded directly, and there are no automatic Git deployments. The custom domain uses the Pages project `pop-letter-app`.
 
-The site has no build dependencies or runtime services. To prepare a sanitized upload directory, run from the repository root:
+The site has no build dependencies or runtime services. To prepare the sanitized upload directory, run from the repository root:
 
 ```sh
 python3 scripts/stage_site.py
 ```
 
-This uses only Python's standard library and creates `dist/` with the five HTML routes, `styles.css` and `licenses/` files. `dist/` is ignored by Git. Upload only that directory for a dashboard/direct upload. If Cloudflare Git integration is available, configure it to run the staging command and publish `dist/`; that integration and its automatic deployments have not been confirmed. Do not install global deployment tools or publish the repository root: it contains documentation and the staging helper, not just website files. The staging allowlist excludes scripts, credentials, ignored files and other repository content.
+This uses only Python's standard library and creates `dist/` with exactly nine public files: the five HTML routes, `styles.css` and three `licenses/` files. `dist/` is ignored by Git. For a local Wrangler direct upload, run:
 
-Cloudflare setup requires a scoped token with Cloudflare Pages Edit at the account level, plus DNS Edit and Zone Read for `squared.nz`. Do not put token values in this repository or the public site.
+```sh
+wrangler pages deploy dist --project-name pop-letter-app --branch feat/cloudflare-pages
+```
 
-**Domain migration status: pending root activation.** The repository owner must create/configure the Pages project, set up DNS and confirm HTTPS before the custom domain is active. Existing native app builds still link to the old support site; those links need a later app build. The old support site remains in place, and the root owner will update the Apple listing separately.
+Wrangler must already be available locally; do not install it globally. Supply Cloudflare credentials only through the secure environment (for example, `CLOUDFLARE_API_TOKEN`), never as command-line arguments, in this repository, or in the public site. The staging allowlist excludes scripts, credentials, ignored files and other repository content. Do not publish the repository root.
+
+Existing native app builds still link to the original support site, which remains available for those builds. The Apple listing URL update is pending; the superseded GitHub Pages hosting is being retired, not the source repository.
 
 ## Content upkeep
 

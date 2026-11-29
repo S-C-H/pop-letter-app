@@ -1,0 +1,3 @@
+/dist/
+/.dist-staging-*/
+/scripts/__pycache__/
